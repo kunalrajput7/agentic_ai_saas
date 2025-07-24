@@ -9,7 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@clerk/clerk-react": "^5.35.4",
     "@clerk/nextjs": "^6.25.4",
+    "convex": "^1.25.4",
     "next": "15.4.2",
     "react": "19.1.0",
     "react-dom": "19.1.0"
