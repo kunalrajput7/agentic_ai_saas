@@ -1,4 +1,7 @@
+import { SignedIn, SignedOut, SignInButton } from "@clerk/nextjs";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from 'lucide-react';
 
 export default function LandingPage() {
 
@@ -6,7 +9,7 @@ export default function LandingPage() {
     <main className="min-h-screen bg-gradient-to-b from-white to-gray-50/50 flex items-center justify-center">
 
 
-      {/* Background Image */}
+      {/* Background Design */}
 
       <div className="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#e5e5e5_1px,transparent_1px),linear-gradient(to_bottom,#e5e5e5_1px,transparent_1px)] bg-[size:6rem_4rem]" />
 
@@ -26,6 +29,52 @@ export default function LandingPage() {
             </span>
           </p>
         </header>
+
+          {/* Arrow Right Button if already Signed In */}
+          <SignedIn>
+            <Link href="/dashboard">
+              <button className="group relative inline-flex items-center justify-center px-8 py-3.5 text-base font-medium text-white bg-gradient-to-r from-gray-900 to-gray-800 rounded-full hover:from-gray-800 hover:to-gray-700 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+              Get Started
+              <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-0.5"/>
+              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-gray-900/20 to-gray-800/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"/>
+              </button>
+            </Link>
+          </SignedIn>
+
+            {/* Sign In Button */}
+          <SignedOut>
+            <SignInButton mode="modal" fallbackRedirectUrl={"/dashboard"} forceRedirectUrl={"/dashboard"}>
+              <button className="group relative inline-flex items-center justify-center px-8 py-3.5 text-base font-medium text-white bg-gradient-to-r from-gray-900 to-gray-700 rounded-full hover:from-gray-800 hover:to-gray-700 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-0.5">
+              Sign Up
+              <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-0.5"/>
+              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-gray-900/20 to-gray-800/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"/>
+              </button>
+            </SignInButton>
+          </SignedOut>
+
+
+          {/* Lastly we will add a feature grid to our landing page */}
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16 pt-8 max-w-3xl mx-auto">
+          
+          {
+            [
+              {title: "Fast", description: "Real-time streamed responses"},
+              {title: "Modern", description: "Agentic AI, LLMs, Gen AI, Next.js 15, Convex"},
+              {title: "Smart", description: "Powered by your favourite LLM's"},
+            ].map(({title, description}) => (
+              <div key={title} className="text-center">
+                <div className="text-2xl font-semibold text-gray-900">
+                  {title}
+                </div>
+                <div className="text-sm text-gray-600 mt-1">
+                  {description}
+                </div>
+              </div>
+            ))}
+
+          </div>
+
       </section>
 
     </main>
