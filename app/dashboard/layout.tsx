@@ -1,8 +1,10 @@
 "use client";
 
 import Header from "@/components/Header";
+import Sidebar from "@/components/Sidebar";
 import { NavigationProvider } from "@/lib/NavigationProvider";
 import { Authenticated } from "convex/react";
+
 
 export default function DashboardLayout({
     children,
@@ -14,8 +16,8 @@ export default function DashboardLayout({
 
         <div className="flex h-screen">
             <Authenticated>
-                <h1>Sidebar</h1>
-                {/* <Sidebar/> */}
+                {/* <h1>Sidebar</h1> */}
+                <Sidebar/>
             </Authenticated>
 
             <div className="flex-1 ">
