@@ -1,0 +1,33 @@
+import { api } from "@/convex/_generated/api";
+import { Id } from "@/convex/_generated/dataModel";
+import { getConvexClient } from "@/lib/convex";
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
+
+interface ChatPageProps {
+    params: Promise<{
+        chatId: Id<"chats">;
+    }>;
+}
+
+async function ChatPage({ params }: ChatPageProps) {
+    const { chatId } = await params;
+
+    // Check if user is logged in - get user authentication
+    const {userId} = await auth();
+    if(!userId){
+        redirect("/");
+    }
+
+    // Get the Convex client and fetch chat and messages. (will be using a helper function)
+    const convex = getConvexClient();
+
+    // Get all the messages
+    const initialMessages = await convex.query(api.messages.list, {chatId});
+
+    return (
+        <div>ChatPage : {chatId}</div>
+    )
+}
+
+export default ChatPage
