@@ -75,8 +75,8 @@ export const getLastMessage = query({
             throw new Error("Unauthorized");
         }
 
-        const messages = await ctx.db.query("messages").withIndex("by_chat", (q) => q.eq("chatId", args.chatId)).order("desc").first();
+        const lastMessage = await ctx.db.query("messages").withIndex("by_chat", (q) => q.eq("chatId", args.chatId)).order("desc").first();
 
-        return messages;
+        return lastMessage;
     }
 });
