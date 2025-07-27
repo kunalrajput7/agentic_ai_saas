@@ -61,9 +61,38 @@ function ChatInterface({ chatId, initialMessages }: ChatInterfaceProps) {
                 })),
                 newMessage: trimmedInput,
                 chatId,
-            }
+            };
+
+            // Now, we initialize SSE connection
+            const response = await fetch("/api/chat/stream", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(requestBody),
+            });
+
+            if (!response.ok) throw new Error(await response.text());
+            if (!response.body) throw new Error("No response body available");
+
+            // Now after fetching the stream, we are handling it here.
+
+
         } catch (error) {
+
+            // Here we handle error during streaming
+            console.error("Error sending message:", error);
+            // Then we remove the optimistic user message if there was any error
+            setMessages((prev) => prev.filter((msg) => msg._id !== optimisticUserMessage._id));
+            setStreamedResponses(
+                "Error"
+                // formatTerminalOutput(
+                //     "error",
+                //     "Failed to process message",
+                //     error instanceof Error ? error.message : "Unknwown Error"
+                // )
+            );
             
+        } finally {
+            setIsLoading(false);
         }
     };
 
