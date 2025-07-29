@@ -1,0 +1,29 @@
+type RecipesEntry {
+  caloriesPerServing: Int
+  cookTimeMinutes: Int
+  cuisine: String
+  difficulty: String
+  id: Int
+  image: String
+  ingredients: [String]
+  instructions: [String]
+  mealType: [String]
+  name: String
+  prepTimeMinutes: Int
+  rating: Float
+  reviewCount: Int
+  servings: Int
+  tags: [String]
+  userId: Int
+}
+
+type Root {
+  limit: Int
+  recipes: [RecipesEntry]
+  skip: Int
+  total: Int
+}
+
+type Query {
+  myQuery: Root @rest(endpoint: "https://dummyjson.com/recipes")
+}
