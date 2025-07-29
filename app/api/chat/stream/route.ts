@@ -1,3 +1,4 @@
+import { api } from "@/convex/_generated/api";
 import { getConvexClient } from "@/lib/convex";
 import { ChatRequestBody, SSE_DATA_PREFIX, SSE_LINE_DELIMITER, StreamMessage, StreamMessageType } from "@/lib/types";
 import { auth } from "@clerk/nextjs/server";
@@ -46,6 +47,12 @@ export async function POST(req: Request) {
 
                 // First we send an initial connection established message
                 await sendSSEMessage(writer, { type: StreamMessageType.Connected });
+
+                // Send user message to convex
+                await convex.mutation(api.messages.send, {
+                    chatId,
+                    content: newMessage,
+                });
 
             } catch (error) {
                 console.error("Error in chat API", error);
