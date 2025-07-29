@@ -42,4 +42,17 @@ extend type Query {
         { name: "fields", const: "books|book" }
       ]
     )
+    curl_recipes: TC_GraphQL
+    @supplies(query: "tc_tools")
+    @materializer(
+      query: "tc_graphql_tool"
+      arguments: [
+        {name: "name", const: "curl_recipes"}
+        {
+          name: "description"
+          const: "Retrieve recipe details from a dummy JSON API. Return a list of all the recipes with the recipe information, including name, cooking instructions, meal type, prep time, and others."
+        }
+        {name: "fields", const: "dummyRecipeQuery"}
+      ]
+    )
 }

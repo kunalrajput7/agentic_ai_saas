@@ -25,5 +25,5 @@ type Root {
 }
 
 type Query {
-  myQuery: Root @rest(endpoint: "https://dummyjson.com/recipes")
+  dummyRecipeQuery: Root @rest(endpoint: "https://dummyjson.com/recipes")
 }
