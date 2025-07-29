@@ -1,9 +1,29 @@
 // Consider this as our AI file. Anything related to AI related to our application goes in here.
+// Here we will implemenet everything.
 
-import {ChatAnthropic} from "@langchain/anthropic";
-import {ToolNode} from "@langchain/langgraph/prebuilt";
+import { ChatAnthropic } from "@langchain/anthropic";
+import { ToolNode } from "@langchain/langgraph/prebuilt";
 import wxflows from "@wxflows/sdk/langchain";
+import {
+    END,
+    MessagesAnnotation,
+    START,
+    StateGraph,
+} from "@langchain/langgraph"
+import SYSTEM_MESSAGE from "@/constants/systemsMessage";
+import { SystemMessage } from "@langchain/core/messages";
+import { ChatPromptTemplate, MessagesPlaceholder } from "@langchain/core/prompts";
 
+
+// This is a trimmer function that manages the coversation history
+const trimmer = trimMessages({
+    maxTokens: 10,
+    stategy: "last",
+    tokenCounter: (msgs: string | any[]) => msgs.length,
+    includeSystem: true,
+    allowPartial: false,
+    startOn: "human",
+});
 
 // Here we will connect to the wxflows agentic tool framework.
 const toolClient = new wxflows({
@@ -11,12 +31,12 @@ const toolClient = new wxflows({
     apikey: process.env.WXFLOWS_APIKEY,
 });
 
-// Then we will retrieve all the tools
+// Then we will retrieve all the tools that we deployed
 const tools = await toolClient.lcTools;
 const toolNode = new ToolNode(tools);
 
 
-
+// Here we will bind all the tools from our wxflows to the LLM model.
 const initialiseModel = () => {
     const model = new ChatAnthropic({
         modelName: "claude-3-5-sonnet-20241022",
@@ -32,7 +52,7 @@ const initialiseModel = () => {
                 "anthropic-beta": "prompt-caching-2024-07-31",
             },
         },
-         
+
         callbacks: [
             {
                 handleLLMStart: async () => {
@@ -43,7 +63,7 @@ const initialiseModel = () => {
                     console.log("End LLM Call", output);
                     const usage = output.llmOutput?.usage;
 
-                    if(usage) {
+                    if (usage) {
                         // console.log("Token Usage: ", {
                         //     input_tokens: usage.input_tokens,
                         //     output_tokens: usage.output_tokens,
@@ -62,4 +82,36 @@ const initialiseModel = () => {
     }).bindTools(tools);
 
     return model;
-}
+};
+
+
+// Now lets create a workflow.
+
+const createWorkflow = () => {
+
+    const model = initialiseModel();
+
+    // now we will create a state graph - this is a graph of flow of the LLM -> Decisions till we get an answer -> Then in this graph we have all the nodes. These nodes are the toolNodes. Our tools.
+
+    // Here every node works as an agent, and we also give this workflow a proper system message.
+    const stateGraph = new StateGraph(MessagesAnnotation).addNode(
+        'agent',
+        async (state) => {
+
+            // This is our system message content.
+            const systemContent = SYSTEM_MESSAGE;
+
+            // here we create a chat/prompt temple.
+            const promptTemplate = ChatPromptTemplate.fromMessages([
+                new SystemMessage(systemContent, {
+                    cache_control: {type: "ephemeral"}, // This sets a cache breakpoint (max number of breakpoint we can set is 4. Different of different LLMs)
+                }),
+                new MessagesPlaceholder("messages"),
+            ]);
+
+            const trimmedMessages = await trimmer.invoke(state.messages);
+        }
+    );
+
+
+};
