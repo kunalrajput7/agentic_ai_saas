@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "./ui/button";
 import { ArrowUp } from 'lucide-react';
 import { ChatRequestBody } from "@/lib/types";
+import { createSSEParser } from "@/lib/createSSEParser";
 
 interface ChatInterfaceProps {
     chatId: Id<"chats">;
@@ -74,7 +75,9 @@ function ChatInterface({ chatId, initialMessages }: ChatInterfaceProps) {
             if (!response.body) throw new Error("No response body available");
 
             // Now after fetching the stream, we are handling it here.
-
+            // Here we create an SSE parser and stream reader
+            const parser = createSSEParser();
+            const reader = response.body.getReader();
 
         } catch (error) {
 

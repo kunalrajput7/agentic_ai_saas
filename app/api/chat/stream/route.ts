@@ -124,6 +124,12 @@ export async function POST(req: Request) {
                     type: StreamMessageType.Error,
                     error: error instanceof Error ? error.message : "Unknown error!"
                 });
+            } finally{
+                try {
+                    await writer.close();
+                } catch (closeError) {
+                    console.error("Error closing writer: ", closeError);
+                }
             }
         };
 
