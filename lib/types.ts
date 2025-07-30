@@ -54,7 +54,7 @@ export interface ToolStartMessage extends BaseStreamMessage {
 }
 export interface ToolEndMessage extends BaseStreamMessage {
     type: StreamMessageType.ToolEnd;
-    token: string;
+    tool: string;
     output: unknown;
 }
 
