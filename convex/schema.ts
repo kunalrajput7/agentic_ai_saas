@@ -15,7 +15,7 @@ export default defineSchema({
         chatId: v.id("chats"), //This will be present by default in the chats table.
         content: v.string(),
         role: v.union(v.literal("user"), v.literal("assistant")),
-        createAt: v.number(),
+        createdAt: v.number(),
     }).index("by_chat", ["chatId"]),
 
 });

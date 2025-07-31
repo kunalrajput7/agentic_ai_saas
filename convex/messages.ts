@@ -33,7 +33,7 @@ export const send = mutation({
             chatId: args.chatId,
             content: args.content.replace(/\n/g, "\\n"),
             role: "user",
-            createAt: Date.now(),
+            createdAt: Date.now(),
         })
         return messageId;
     },
@@ -53,7 +53,7 @@ export const store = mutation({
             chatId: args.chatId,
             content: args.content.replace(/\n/g, "\\n").replace(/\\/g, "\\\\"),
             role: args.role,
-            createAt: Date.now(),
+            createdAt: Date.now(),
         });
         return messageId;
     },
