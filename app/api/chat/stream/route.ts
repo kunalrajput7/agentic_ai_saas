@@ -74,7 +74,7 @@ export async function POST(req: Request) {
                     for await (const event of eventStream) {
                         console.log("Events: ", event);
 
-                        if (event.event === "on_chat_model_stream"){
+                        if (event.event === "on_chat_model_stream") {
                             const token = event.data.chunk;
 
                             if (token) {
@@ -88,33 +88,35 @@ export async function POST(req: Request) {
                                     });
                                 }
                             }
-                        } else if (event.event === "on_tool_start"){
+                        } else if (event.event === "on_tool_start") {
                             await sendSSEMessage(writer, {
                                 type: StreamMessageType.ToolStart,
                                 tool: event.name || "unknown",
                                 input: event.data.input,
                             });
-                        }else if (event.event === "on_tool_end") {
+                        } else if (event.event === "on_tool_end") {
                             const toolMessage = new ToolMessage(event.data.output);
 
                             await sendSSEMessage(writer, {
                                 type: StreamMessageType.ToolEnd,
                                 tool: toolMessage.lc_kwargs.name || "unknown",
-                                output: event.data.output, 
+                                output: event.data.output,
                             });
                         }
 
-                        // Send completion message without storing the response
-                        await sendSSEMessage(writer, {type: StreamMessageType.Done});
                     }
+
+                    // Once done with the loop of streaming, then we save.
+                    // Send completion message without storing the response
+                    await sendSSEMessage(writer, { type: StreamMessageType.Done });
                 } catch (streamError) {
                     console.error("Error in event stream: ", streamError);
                     await sendSSEMessage(writer, {
                         type: StreamMessageType.Error,
                         error:
-                        streamError instanceof Error
-                        ? streamError.message
-                        : "Stream processing failed!"
+                            streamError instanceof Error
+                                ? streamError.message
+                                : "Stream processing failed!"
                     });
                 }
 
@@ -124,7 +126,7 @@ export async function POST(req: Request) {
                     type: StreamMessageType.Error,
                     error: error instanceof Error ? error.message : "Unknown error!"
                 });
-            } finally{
+            } finally {
                 try {
                     await writer.close();
                 } catch (closeError) {
