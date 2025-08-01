@@ -12,6 +12,7 @@ import MessageBubble from "./MessageBubble";
 
 
 
+
 interface ChatInterfaceProps {
     chatId: Id<"chats">;
     initialMessages: Doc<"messages">[];
@@ -39,19 +40,19 @@ function ChatInterface({ chatId, initialMessages }: ChatInterfaceProps) {
         output: unknown,
     ) => {
         const terminalHtml = `
-        <div class="bg-[#1e1e1e] text-white font-mono p-2 rounded-md my-2 overflow-x-auto whitespace-normal max-w-[600px]">
-            <div class="flex items-center gap-1.5 border-b border-gray-700 pb-1">
-                <span class="text-red-500">•</span>
-                <span class="text-yellow-500">•</span>
-                <span class="text-gray-500">•</span>
-                <span class="text-gray-400 ml-1 text-sm">~/${tool}</span>
-            </div>
-            <div class="text-gray-400 mt-1">$ Input</div>
-            <pre class="text-yellow-400 mt-0.5 whitespace-pre-wrap overflow-x-auto">${formatToolOutput(input)}</pre>
-            <div class="text-gray-400 mt-2">$ Output</div>
-            <pre class="text-green-400 mt-0.5 whitespace-pre-wrap overflow-x-auto">${formatToolOutput(output)}</pre>
-        </div>
-        `;
+  <div class="bg-[#1e1e1e] text-white font-mono p-2 rounded-md my-2 overflow-x-auto whitespace-normal max-w-[600px]">
+    <div class="flex items-center gap-1.5 border-b border-gray-700 pb-1">
+      <span class="text-red-500">•</span>
+      <span class="text-yellow-500">•</span>
+      <span class="text-gray-500">•</span>
+      <span class="text-gray-400 ml-1 text-sm">~/${tool}</span>
+    </div>
+    <div class="text-gray-400 mt-1">$ Input</div>
+    <pre class="text-yellow-400 mt-0.5 whitespace-pre-wrap overflow-x-auto">${formatToolOutput(input)}</pre>
+    <div class="text-gray-400 mt-2">$ Output</div>
+    <pre class="text-green-400 mt-0.5 whitespace-pre-wrap overflow-x-auto">${formatToolOutput(output)}</pre>
+  </div>
+`;
 
         return `---START---\n${terminalHtml}\n---END---`;
     }
@@ -236,6 +237,7 @@ function ChatInterface({ chatId, initialMessages }: ChatInterfaceProps) {
 
     return (
         <main className="flex flex-col h-[calc(100vh-theme(spacing.14))]">
+
             {/* Section for all the messages */}
             <section className="flex-1 overflow-y-auto bg-gray-50 p-2 md:p-0">
                 <div className="max-w-4xl mx-auto p-4 space-y-3">

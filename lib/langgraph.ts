@@ -231,11 +231,15 @@ function addCachingHeaders(messages: BaseMessage[]): BaseMessage[] {
 // With Caching method.
 export async function submitQuestion(messages: BaseMessage[], chatId: string) {
 
-    // Add caching headers to the messages
-    const cachedMessages = addCachingHeaders(messages);
+    const workflow = createWorkflow();
+
+      // 👇 Trim the message list before even passing it into the workflow
+  const trimmed = await trimmer.invoke(messages);
+
+    // Add caching headers to trimmed messages
+  const cachedMessages = addCachingHeaders(trimmed);
     console.log("Messages: ", cachedMessages);
 
-    const workflow = createWorkflow();
 
     // Create a check point to save the state of the conversation. Here the LLM knows who's chat is who's according to the chat ID. 
     // At the top where we mentioned the cache_control: ephemeral, now this check points allows us to use it here.
@@ -246,7 +250,7 @@ export async function submitQuestion(messages: BaseMessage[], chatId: string) {
     // Now we run the graph and stream.
     const stream = await app.streamEvents(
         {
-            messages
+             messages: cachedMessages,
         },
         {
             version: 'v2',
@@ -254,7 +258,7 @@ export async function submitQuestion(messages: BaseMessage[], chatId: string) {
                 // Here we also pass the thead ID, because by default it does not know which chat is which
                 thread_id: chatId
             },
-            streamMode: 'messages',
+            streamMode: "messages",
             runId: chatId,
 
         },
