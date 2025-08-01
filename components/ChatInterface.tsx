@@ -9,6 +9,7 @@ import { createSSEParser } from "@/lib/createSSEParser";
 import { getConvexClient } from "@/lib/convex";
 import { api } from "@/convex/_generated/api";
 import MessageBubble from "./MessageBubble";
+import WelcomeMessage from "./WelcomeMessage";
 
 
 
@@ -241,6 +242,9 @@ function ChatInterface({ chatId, initialMessages }: ChatInterfaceProps) {
             {/* Section for all the messages */}
             <section className="flex-1 overflow-y-auto bg-gray-50 p-2 md:p-0">
                 <div className="max-w-4xl mx-auto p-4 space-y-3">
+
+                    {messages?.length === 0 && <WelcomeMessage /> }
+
                     {/* All the messages rendered over here */}
                     {messages?.map((message: Doc<"messages">) => (
                         <MessageBubble
