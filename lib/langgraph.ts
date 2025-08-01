@@ -213,10 +213,10 @@ function addCachingHeaders(messages: BaseMessage[]): BaseMessage[] {
 
     // Now find and cache the second to last human message.
     let humanCount = 0;
-    for (let i = cachedMessages.length - 1; i >= 0; i--){
-        if(cachedMessages[i] instanceof HumanMessage){
+    for (let i = cachedMessages.length - 1; i >= 0; i--) {
+        if (cachedMessages[i] instanceof HumanMessage) {
             humanCount++;
-            if(humanCount === 2) {
+            if (humanCount === 2) {
                 console.log("Caching second-to-last human message");
                 addCache(cachedMessages[i]);
                 break;
@@ -233,11 +233,11 @@ export async function submitQuestion(messages: BaseMessage[], chatId: string) {
 
     const workflow = createWorkflow();
 
-      // 👇 Trim the message list before even passing it into the workflow
-  const trimmed = await trimmer.invoke(messages);
+    // 👇 Trim the message list before even passing it into the workflow
+    const trimmed = await trimmer.invoke(messages);
 
     // Add caching headers to trimmed messages
-  const cachedMessages = addCachingHeaders(trimmed);
+    const cachedMessages = addCachingHeaders(trimmed);
     console.log("Messages: ", cachedMessages);
 
 
@@ -250,7 +250,7 @@ export async function submitQuestion(messages: BaseMessage[], chatId: string) {
     // Now we run the graph and stream.
     const stream = await app.streamEvents(
         {
-             messages: cachedMessages,
+            messages: cachedMessages,
         },
         {
             version: 'v2',
