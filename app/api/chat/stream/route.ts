@@ -88,7 +88,8 @@ export async function POST(req: Request) {
                                     });
                                 }
                             }
-                        } else if (event.event === "on_tool_start") {
+                        } 
+                        else if (event.event === "on_tool_start") {
                             await sendSSEMessage(writer, {
                                 type: StreamMessageType.ToolStart,
                                 tool: event.name || "unknown",

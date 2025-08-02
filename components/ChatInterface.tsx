@@ -149,7 +149,8 @@ function ChatInterface({ chatId, initialMessages }: ChatInterfaceProps) {
 
                         case StreamMessageType.ToolStart:
                             // Handle start of tools execution (e.g. API calls, file operations)
-                            if ("tools" in message) {
+                            console.log("TOOLSTART RECEIVED IN FRONTEND", message);
+                            if ("tool" in message) {
                                 setCurrentTool({
                                     name: message.tool,
                                     input: message.input,
@@ -159,6 +160,8 @@ function ChatInterface({ chatId, initialMessages }: ChatInterfaceProps) {
                                     message.input,
                                     "Processing...",
                                 );
+                                console.log("STARTING TOOL ⬇️⬇️⬇️⬇️⬇️⬇️⬇️⬇️⬇️⬇️");
+                                console.log("Full response now:", fullResponse); // <-- ADD THIS
                                 setStreamedResponses(fullResponse);
                             }
                             break;
@@ -179,6 +182,8 @@ function ChatInterface({ chatId, initialMessages }: ChatInterfaceProps) {
                                             message.output,
                                         );
                                     setStreamedResponses(fullResponse);
+                                    console.log("ENDING TOOL ⬆️⬆️⬆️⬆️⬆️⬆️⬆️⬆️⬆️⬆️");
+                                    console.log("TOOLEND: Full response now:", fullResponse); // <--- AND HERE
                                 }
                                 setCurrentTool(null);
                             }
@@ -211,6 +216,7 @@ function ChatInterface({ chatId, initialMessages }: ChatInterfaceProps) {
 
                             setMessages((prev) => [...prev, assistantMessage]);
                             setStreamedResponses("");
+                            console.log("WE ARE DONE WITH THE OUTPUT ⬆️⬆️⬆️⬆️⬆️⬆️⬆️⬆️⬆️⬆️");
                             return;
 
                     }
@@ -243,7 +249,7 @@ function ChatInterface({ chatId, initialMessages }: ChatInterfaceProps) {
             <section className="flex-1 overflow-y-auto bg-gray-50 p-2 md:p-0">
                 <div className="max-w-4xl mx-auto p-4 space-y-3">
 
-                    {messages?.length === 0 && <WelcomeMessage /> }
+                    {messages?.length === 0 && <WelcomeMessage />}
 
                     {/* All the messages rendered over here */}
                     {messages?.map((message: Doc<"messages">) => (

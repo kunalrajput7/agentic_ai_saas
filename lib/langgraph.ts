@@ -258,7 +258,7 @@ export async function submitQuestion(messages: BaseMessage[], chatId: string) {
                 // Here we also pass the thead ID, because by default it does not know which chat is which
                 thread_id: chatId
             },
-            streamMode: "messages",
+            streamMode: "custom",
             runId: chatId,
 
         },
@@ -266,3 +266,5 @@ export async function submitQuestion(messages: BaseMessage[], chatId: string) {
 
     return stream;
 };
+
+
