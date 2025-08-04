@@ -49,7 +49,7 @@ Agentic AI SaaS is a full-stack, production-grade chat assistant platform that g
 
 See the detailed docs for architecture, setup, and extensibility:
 
-[**→ View the Documentation**](https://github.com/your-repo/docs) <!-- Replace this link with your actual docs URL -->
+[**→ View the Documentation**](https://github.com/kunalrajput7/agentic_ai_saas/blob/master/docs/Agentic_AI_Saas_Documentation.pdf) <!-- Replace this link with your actual docs URL -->
 
 
 ## System Architecture & Flow Overview
