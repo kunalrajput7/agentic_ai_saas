@@ -24,10 +24,10 @@ export default function WelcomeMessage() {
                     </li>
                     <li className="flex items-start gap-2">
                         <span className="text-blue-500">➡</span>
-                        <span>Let's make a delecious recipe togerher.</span>
+                        <span>Let&apos;s make a delecious recipe togerher.</span>
                     </li>
                 </ul>
-                <p className="text-gray-600 mt-4 leading-relaxed"> Feel free to ask me anything! I'm here to help. ✌
+                <p className="text-gray-600 mt-4 leading-relaxed"> Feel free to ask me anything! I&apos;m here to help. ✌
                 </p>
             </div>
         </div>

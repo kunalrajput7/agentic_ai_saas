@@ -21,7 +21,7 @@ import { ChatPromptTemplate, MessagesPlaceholder } from "@langchain/core/prompts
 const trimmer = trimMessages({
     maxTokens: 10,
     strategy: "last",
-    tokenCounter: (msgs: string | any[]) => msgs.length,
+    tokenCounter: (msgs: unknown[]) => msgs.length,
     includeSystem: true,
     allowPartial: false,
     startOn: "human",
