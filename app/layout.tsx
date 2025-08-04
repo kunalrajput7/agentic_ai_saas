@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DailyX Agent",
+  title: "Agent AI Assistant",
   description: "Created with love by Kunal",
+  icons: "/logo.jpg",
 };
 
 export default function RootLayout({
