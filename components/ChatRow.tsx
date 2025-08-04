@@ -5,7 +5,7 @@ import { use } from "react";
 import { Button } from "./ui/button";
 import { TrashIcon } from "lucide-react";
 import { useQuery } from "convex/react";
-import { getLastMessage } from '../convex/messages';
+// import { getLastMessage } from '../convex/messages';
 import { api } from "@/convex/_generated/api";
 import TimeAgo from "react-timeago";
 

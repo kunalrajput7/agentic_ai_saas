@@ -14,7 +14,7 @@ import {
 import SYSTEM_MESSAGE from "@/constants/systemsMessage";
 import { AIMessage, BaseMessage, HumanMessage, SystemMessage, trimMessages } from "@langchain/core/messages";
 import { ChatPromptTemplate, MessagesPlaceholder } from "@langchain/core/prompts";
-import { threadId } from "worker_threads";
+// import { threadId } from "worker_threads";
 
 
 // This is a trimmer function that manages the coversation history

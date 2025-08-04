@@ -1,5 +1,5 @@
 import { SignedIn, SignedOut, SignInButton } from "@clerk/nextjs";
-import Image from "next/image";
+// import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from 'lucide-react';
 
@@ -91,7 +91,7 @@ export default function LandingPage() {
           <span>
             Read{" "}
             <a
-              href="https://github.com/your-repo/docs"
+              href="https://github.com/kunalrajput7/agentic_ai_saas/blob/master/docs/Agentic_AI_Saas_Documentation.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-600 font-medium underline underline-offset-2 hover:text-blue-800 transition"
