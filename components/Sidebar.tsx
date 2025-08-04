@@ -18,11 +18,11 @@ function Sidebar() {
     const deleteChat = useMutation(api.chats.deleteChat);
 
 
-    const handleClick = () => {
-        // TODO: Route to chat
-        // router.push("/dashboard/chat");
-        closeMobileNav();
-    };
+    // const handleClick = () => {
+    //     // TODO: Route to chat
+    //     // router.push("/dashboard/chat");
+    //     closeMobileNav();
+    // };
 
     const handleNewChat = async () => {
         const chatId = await createChat({title: "New Chat"});

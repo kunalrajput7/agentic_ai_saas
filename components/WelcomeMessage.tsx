@@ -27,7 +27,7 @@ export default function WelcomeMessage() {
                         <span>Let's make a delecious recipe togerher.</span>
                     </li>
                 </ul>
-                <p className="text-gray-600 mt-4 leading-relaxed"> Feel free to ask me anything! I&apos;m here to help. ✌
+                <p className="text-gray-600 mt-4 leading-relaxed"> Feel free to ask me anything! I'm here to help. ✌
                 </p>
             </div>
         </div>
